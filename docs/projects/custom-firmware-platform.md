@@ -6,7 +6,7 @@ Let **anyone — a person or an AI agent — turn their own stock FT-710 firmwar
 
 This page is the source of truth for the plan. Epic: [#10](https://github.com/Reid-n0rc/FT-710_Custom_Firmware/issues/10). Credits: [credits.md](../credits.md). **Status: planning — this page and its issues are under owner review; no code or page has been built yet.**
 
-**For any agent or person picking this up:** read [AGENTS.md](../../AGENTS.md) (the workflow), then this page top to bottom, then the one issue for your step below. Each step says what exists already, what to build, and how it is proved offline. Facts about the stock firmware are pinned to upstream commit `12a9988` (the `upstream/` submodule); external projects are pinned by the commits named in [Background](#background). You do not need anything from the session that wrote this page — everything needed is in the repo and the cited commits.
+**For any agent or person picking this up:** read [AGENTS.md](../../AGENTS.md) (the workflow), then this page top to bottom, then the one issue for your step below. Each step says what exists already, what to build, and how it is proved offline. Facts about the stock firmware are pinned to upstream commit `6552747` (the `upstream/` submodule); external projects are pinned by the commits named in [Background](#background). You do not need anything from the session that wrote this page — everything needed is in the repo and the cited commits.
 
 ## Status
 
@@ -23,13 +23,13 @@ This page is the source of truth for the plan. Epic: [#10](https://github.com/Re
 
 ## Background
 
-All stock-firmware facts are from upstream [FT-710_Firmware](https://github.com/Reid-n0rc/FT-710_Firmware) at the pinned submodule commit `12a9988`. The approach follows three public projects (see [credits.md](../credits.md) for authors and licences), pinned here:
+All stock-firmware facts are from upstream [FT-710_Firmware](https://github.com/Reid-n0rc/FT-710_Firmware) at the pinned submodule commit `6552747`. The approach follows three public projects (see [credits.md](../credits.md) for authors and licences), pinned here:
 
 - **ft710-internals** (`Nikolay-Kha/ft710-internals`, commit `c7b12bd`) — the SFL tool for the FT-710.
 - **Yaesu-FTX-1-mod** (`sq9pd/Yaesu-FTX-1-mod`) — the browser-patcher page we model ours on (credited, not copied — it has no licence).
 - **ftx1_rev** (`SernRounder/ftx1_rev`) — the feature-building method on the FTX-1, a sister radio (same DISPLAY family, same Renesas RX MAIN).
 
-**What upstream already provides (verified by running it on macOS, pure stdlib Python) [fact, upstream@12a9988]:**
+**What upstream already provides (verified by running it on macOS, pure stdlib Python) [fact, upstream@6552747]:**
 
 - `tools/sfl_decode.py` / `sfl_encode.py` / `sfl_header.py` — byte-exact decode and re-encode of all four images, the subtractive 43-byte key, and the **salted CRC-32** (salt `A6 EC 9E 13`, from the DISPLAY loader at VMA `0x20114A64`; `docs/sfl-format.md`).
 - `tools/sfl_encode.py --check` — the DISPLAY updater's 10 acceptance rules (tag line, salted CRC, size/vector/erase limits, `#UP0` guard, file-name pattern).
@@ -93,7 +93,7 @@ Each step is one issue, one pull request, with an offline completion criterion. 
 
 | Date | What | Result |
 |---|---|---|
-| 2026-12-02 | Offline check (upstream@12a9988, macOS, stdlib Python): decode, `--check` (10/10 rules), round-trip and `protected_check` all pass on the stock DISPLAY file; the raw-byte patch → verified SFL path runs end to end today. | pass (research, no radio) |
+| 2026-12-02 | Offline check (upstream@6552747, macOS, stdlib Python): decode, `--check` (10/10 rules), round-trip and `protected_check` all pass on the stock DISPLAY file; the raw-byte patch → verified SFL path runs end to end today. | pass (research, no radio) |
 
 No radio has been involved in this project.
 
