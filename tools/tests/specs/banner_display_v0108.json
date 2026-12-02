@@ -1,0 +1,9 @@
+{
+  "image": "DISPLAY",
+  "tag": "PC",
+  "base_sha256": "7decf1c2d594c29d7a70602c309f7e57732110f64c0188137bd2afc85c5990ef",
+  "description": "Boot-loader banner version string 'V01-02' -> 'T16-01' (licence-safe, from upstream/tools/t16_patches.py). .rodata at VMA 0x204280D5, file offset 0x3280D5.",
+  "runs": [
+    { "offset": 3309781, "expect": "5630312d3032", "new": "5431362d3031" }
+  ]
+}
