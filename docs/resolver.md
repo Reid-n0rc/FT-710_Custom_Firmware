@@ -19,7 +19,7 @@ decoded image file; it writes nothing and connects to nothing.
 
 The DISPLAY image loads at **`0x20100000`** (on-chip RAM), and file offset 0 is that
 address **[fact, upstream@12a9988]**
-([upstream/docs/memory-maps.md](../upstream/docs/memory-maps.md), "DISPLAY (PC image …)":
+(`upstream/docs/memory-maps.md`, "DISPLAY (PC image …)":
 *"Load base: 0x20100000 … File offset 0 = 0x20100000"*). So for a symbol at runtime
 address `A`:
 
