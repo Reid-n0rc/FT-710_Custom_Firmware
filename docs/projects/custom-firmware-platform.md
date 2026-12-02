@@ -103,9 +103,11 @@ No radio has been involved in this project.
 |---|---|---|
 | 2026-12-02 | Reimplement the browser patcher from our own upstream Python tools; credit sq9pd and 891flash, copy neither | sq9pd has no licence; 891flash is MIT; our tools are the trusted source of the algorithm |
 | 2026-12-02 | Keep examples licence-safe (UI/label); no TX-limit, band or power changes in this project | transmit-path changes must stay within the operator's licence ([safety.md](../safety.md) §6) |
+| 2026-12-02 | GitHub Pages is hosted from **this repo** (`reid-n0rc.github.io/FT-710_Custom_Firmware`) | owner decision; the mods live here, so the patcher lives with them |
+| 2026-12-02 | The pinned compile/emulation toolchain **will be provisioned** (issue #16); exact environment (owner's tower server vs. a local pinned install) is being chosen | owner approved the install in principle; the raw-byte path needs none of it and proceeds meanwhile |
 
 ## Open questions
 
-- Which repo hosts GitHub Pages — this repo (`reid-n0rc.github.io/FT-710_Custom_Firmware`, recommended, the mods live here) or upstream's existing site — and whether a custom domain is wanted. **For the owner.**
+- ~~Which repo hosts GitHub Pages~~ **Decided 2026-12-02: this repo, `reid-n0rc.github.io/FT-710_Custom_Firmware`.** A custom domain can be added later if wanted.
 - A versioned runtime ABI table and an SD-card loadable-plugin loader (FXP-style, from ftx1_rev) would let features be swapped without rebuilding the image. Out of scope here; a candidate for a later project once a first feature exists.
 - Whether MAIN/IFDSP/SDR baselines (step 4) can be derived from the committed upstream analysis alone or need fresh Ghidra work on the tower server.
