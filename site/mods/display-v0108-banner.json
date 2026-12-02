@@ -1,0 +1,25 @@
+{
+  "name": "DISPLAY V01-08 — custom-firmware banner label",
+  "description": "Cosmetic only. Rewrites the on-screen heading of the firmware-update screen from \"FIRMWARE UPDATE\" to \"CUSTOM FW N0RC!\" (the \"YAESU FT-710\" prefix is left intact). Same-length ASCII label edit to display text only. Changes no code, no update logic, and nothing in the DISPLAY protected regions. No transmit, band, power, or frequency behaviour is touched.",
+  "target": {
+    "tag": "PC",
+    "image": "DISPLAY",
+    "version": "V01-08",
+    "input_sfl_name": "FT-710_DISPLAY_V0108.SFL",
+    "output_sfl_name": "FT-710_DISPLAY_V0108.SFL"
+  },
+  "edits": [
+    {
+      "offset": 205581,
+      "old": "4649524d5741524520555044415445",
+      "new": "435553544f4d204657204e30524321",
+      "note": "decoded-image file offset 0x3230D (runtime addr 0x2013230D); 'FIRMWARE UPDATE' -> 'CUSTOM FW N0RC!', 15 bytes, display banner label only"
+    }
+  ],
+  "pins": {
+    "input_sfl": "7decf1c2d594c29d7a70602c309f7e57732110f64c0188137bd2afc85c5990ef",
+    "input_image": "65a9b65479f0551cde1a68dabf7ac305a555f144be26b6426362d81d4ded77bb",
+    "output_image": "716e0ff09184e310773e8ed47e038dbc1c2beb59c228b7fb18118db0dc583681",
+    "output_sfl": "cdbfbfe1373ae9b04b4ad949f709150973cbbab78f074141364e8481d6994196"
+  }
+}
