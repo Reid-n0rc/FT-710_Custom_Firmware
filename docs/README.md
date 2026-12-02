@@ -10,6 +10,7 @@
 | [safety.md](safety.md) | radio approvals, backups, delivery through the standard update, the way back to stock, locks and options, what is never committed |
 | [upstream.md](upstream.md) | the `upstream/` pin, the daily sync, citing upstream, reporting findings upstream |
 | [documentation-standard.md](documentation-standard.md) | what every change, project page, patch, tool and radio test must document |
+| [credits.md](credits.md) | acknowledgments to the projects this work builds on, and their licences |
 
 ## Projects
 
@@ -17,6 +18,7 @@
 |---|---|---|
 | FreeDV RADE as a built-in mode | [#1](https://github.com/Reid-n0rc/FT-710_Custom_Firmware/issues/1) | [projects/rade.md](projects/rade.md) |
 | US 60 m: 2026 FCC rules | [#2](https://github.com/Reid-n0rc/FT-710_Custom_Firmware/issues/2) | [projects/us-60m-2026.md](projects/us-60m-2026.md) |
+| Custom-firmware platform + browser patcher | [#10](https://github.com/Reid-n0rc/FT-710_Custom_Firmware/issues/10) | [projects/custom-firmware-platform.md](projects/custom-firmware-platform.md) |
 
 ## Tools
 
