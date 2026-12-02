@@ -2,7 +2,7 @@
 
 One command turns a user's **stock `.SFL`** plus a **patch spec** into a **verified custom `.SFL`**, offline, with a
 machine-readable pass/fail. It is the general, data-driven replacement for the two edits that
-[`upstream/tools/t16_patches.py`](../upstream/tools/t16_patches.py) hard-codes in a Python dict: the mechanics are the
+`upstream/tools/t16_patches.py` hard-codes in a Python dict: the mechanics are the
 same, but what to change now lives in a JSON spec, a general applier reads it, and one orchestrator runs every offline
 check.
 
@@ -22,11 +22,11 @@ It exits non-zero on the first failure and, with `--report`, always writes the J
 order it:
 
 1. **reads the spec** (JSON, below) and computes the SHA-256 of `STOCK.SFL`; it must equal the spec's `base_sha256`;
-2. **decodes** `STOCK.SFL` with [`sfl_decode.py --raw`](../upstream/tools/sfl_decode.py), which also verifies the stock
+2. **decodes** `STOCK.SFL` with `sfl_decode.py --raw`, which also verifies the stock
    file's stored CRC;
 3. **applies each run** to the decoded bytes: the current bytes at `offset` must equal `expect`; `new` must be the same
    length as `expect` (same-length edits only); runs may not overlap; the bytes are then replaced with `new`;
-4. **re-encodes** with [`sfl_encode.py --header-from STOCK.SFL --tag <TAG>`](../upstream/tools/sfl_encode.py) to
+4. **re-encodes** with `sfl_encode.py --header-from STOCK.SFL --tag <TAG>` to
    `OUT.SFL`. The comment box (including the stock build date) is copied verbatim, so the output is reproducible;
 5. runs the **gates** below.
 
@@ -79,15 +79,15 @@ then applies and verifies.
 After re-encoding, every gate must pass or the run fails:
 
 1. **round-trip** — decode `OUT.SFL` again and assert it equals the patched bytes.
-2. **acceptance** — [`sfl_encode.py --check OUT.SFL`](../upstream/tools/sfl_encode.py): the DISPLAY update loader's own
+2. **acceptance** — `sfl_encode.py --check OUT.SFL`: the DISPLAY update loader's own
    acceptance rules (tag line, salted CRC-32, file-name pattern, image shape).
 3. **protected regions** — if a baseline exists for the image, run
-   [`protected_check.py`](../upstream/tools/protected_check.py) on the stock vs patched decoded images. The baseline
+   `protected_check.py` on the stock vs patched decoded images. The baseline
    lists the regions (boot, bank selection, the updater, the flash driver) that a patch must leave byte-identical so a
    factory `.SFL` can always restore stock (AGENTS.md rule 4). If no baseline is found the gate is recorded as skipped.
    The baseline path is `upstream/docs/baselines/<IMAGE>_<version>_protected.json`, derived from `image` and the stock
    file's firmware version — for example
-   [`upstream/docs/baselines/DISPLAY_V0108_protected.json`](../upstream/docs/baselines/DISPLAY_V0108_protected.json).
+   `upstream/docs/baselines/DISPLAY_V0108_protected.json`.
 
 The report records every gate with its pass/fail and detail, plus the SHA-256 of the stock file, the decoded image, the
 patched image and the output `.SFL`.
